@@ -24,13 +24,19 @@ public class BlogController {
     }
 
     @GetMapping
-    public List<String> getAllPosts() {
-        return posts;
+    public ResponseEntity<?> getAllPosts() {
+        if (posts.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(posts);
     }
 
     @GetMapping("/{id}")
-    public String getPost(@PathVariable int id) {
-        return posts.get(id);
+    public ResponseEntity<String> getPost(@PathVariable int id) {
+        if (id < 0 || id >= posts.size()) {
+            return ResponseEntity.badRequest().body("Invalid post ID: " + id);
+        }
+        return ResponseEntity.ok(posts.get(id));
     }
 
     @PostMapping("/validate")
