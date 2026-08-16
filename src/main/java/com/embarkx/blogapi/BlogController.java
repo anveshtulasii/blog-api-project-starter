@@ -1,5 +1,6 @@
 package com.embarkx.blogapi;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
@@ -24,17 +25,14 @@ public class BlogController {
     }
 
     @GetMapping
-    public ResponseEntity<?> getAllPosts() {
-        if (posts.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
+    public ResponseEntity<List<String>> getAllPosts() {
         return ResponseEntity.ok(posts);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<String> getPost(@PathVariable int id) {
         if (id < 0 || id >= posts.size()) {
-            return ResponseEntity.badRequest().body("Invalid post ID: " + id);
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Post not found: " + id);
         }
         return ResponseEntity.ok(posts.get(id));
     }
