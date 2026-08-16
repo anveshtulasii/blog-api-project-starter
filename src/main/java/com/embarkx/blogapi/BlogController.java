@@ -1,5 +1,6 @@
 package com.embarkx.blogapi;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,10 +12,15 @@ public class BlogController {
     private static List<String> posts = new ArrayList<>();
 
     @PostMapping
-    public String createPost(@RequestParam String title, @RequestParam String content) {
-        String post = title + ":" + content;
-        posts.add(post);
-        return "Post created";
+    public ResponseEntity<String> createPost(@RequestParam String title, @RequestParam String content) {
+        if (title == null || title.isBlank()) {
+            return ResponseEntity.badRequest().body("Title must not be empty");
+        }
+        if (content == null || content.isBlank()) {
+            return ResponseEntity.badRequest().body("Content must not be empty");
+        }
+        posts.add(title + ":" + content);
+        return ResponseEntity.ok("Post created");
     }
 
     @GetMapping
